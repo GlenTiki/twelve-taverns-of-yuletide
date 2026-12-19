@@ -308,7 +308,7 @@
   <p class="tagline">A campaign through <em>Ireland's oldest city</em>, founded by Vikings in 914. Twelve taverns, twelve pieces of lore, twelve optional side quests and one self-pour boss fight. Roll for initiative.</p>
   <div class="party" aria-label="The party">
     <span class="party-label">The party</span>
-    <span class="chip">Glendurvaldr</span><span class="chip">Livdur</span><span class="chip">Bladur</span><span class="chip">Lief</span><span class="chip">Fjord <small>formerly Dyldur</small></span><span class="chip">Odin</span><span class="chip">Shieldur</span><span class="chip">Dadur</span><span class="chip">Leedur</span>
+    <span class="chip">Glendurvaldr <small>halberd</small></span><span class="chip">Livdur <small>daggers</small></span><span class="chip">Bladur <small>staff</small></span><span class="chip">Lief <small>claymore</small></span><span class="chip">Fjord <small>longbow</small></span><span class="chip">Odin <small>axe</small></span><span class="chip">Shieldur <small>morning star</small></span><span class="chip">Dadur <small>ballista</small></span><span class="chip">Leedur <small>twin axes</small></span>
   </div>
   <div class="hud">
     <div class="xp">
@@ -318,7 +318,7 @@
     </div>
     <div class="dice">
       <button class="d20" id="bigDie" type="button" aria-label="Roll a d20">20</button>
-      <div class="roll-msg" id="rollMsg" aria-live="polite">Tap the die to roll a <b>d20</b>.</div>
+      <div class="roll-msg" id="rollMsg" aria-live="polite">Tap the die: a random adventurer attacks.</div>
     </div>
   </div>
 </header>
@@ -526,7 +526,7 @@
     ["Identify.", "Everyone describes their drink as a magic item: name, rarity and effect."],
     ["Charm Person.", "The roller pays the person on their right a sincere compliment."],
     ["Polymorph.", "Each adventurer names the metal band the person on their left would be."],
-    ["Short rest.", "Nothing happens. Enjoy the tavern."],
+    ["Duel!", "The roller challenges {other} to a thumb war. Both shout their weapon as a battle cry."],
     ["Familiar.", "The roller picks a creature as the party's familiar. Before any decision here, someone must consult it out loud."],
     ["Tier list.", "The roller names a category (crisps, metal subgenres, Final Fantasy games). The table builds a tier list in two minutes."],
     ["Bard's riddle.", "The roller hums a riff. First to name the song gains Inspiration."],
@@ -538,7 +538,12 @@
     ["Epithet.", "The roller adds an epithet to another adventurer's Norse name, such as \"the Unready\". It sticks for the night."],
     ["Critical!", "The roller gains Inspiration and chooses, or invents, the side quest at the next tavern."]
   ];
-  var PARTY = ['Glendurvaldr', 'Livdur', 'Bladur', 'Lief', 'Fjord', 'Odin', 'Shieldur', 'Dadur', 'Leedur'];
+  var ARMS = {
+    Glendurvaldr: 'swings the halberd', Livdur: 'flicks the daggers', Bladur: 'channels the staff',
+    Lief: 'swings the claymore', Fjord: 'looses the longbow', Odin: 'hurls the axe',
+    Shieldur: 'whirls the morning star', Dadur: 'fires the ballista', Leedur: 'spins both axes'
+  };
+  var PARTY = Object.keys(ARMS);
   function anyone(except) {
     var pool = PARTY.filter(function (p) { return p !== except; });
     return pool[Math.floor(Math.random() * pool.length)];
@@ -604,7 +609,8 @@
       clearInterval(t);
       big.textContent = n;
       msg.className = 'roll-msg ' + d.cls;
-      msg.innerHTML = '<b>' + n + '</b> · ' + d.text;
+      var hero = anyone();
+      msg.innerHTML = hero + ' ' + ARMS[hero] + ': <b>' + n + '</b> · ' + d.text;
     }, 60);
   });
 
