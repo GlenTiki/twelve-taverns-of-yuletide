@@ -356,7 +356,7 @@
     <article class="card" data-id="1" data-ach="Coal Quay Crooner">
       <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
       <div class="top"><div class="num">I</div><div><h3>Katty Barry's</h3><span class="where">Mall Lane</span></div></div>
-      <p class="lore">Named for a legend of Cork, not Waterford. Katty Barry (1909–1982) ran an unlicensed late-night eating house off Cork's Coal Quay, famous for crubeens, singing and a long feud with the licensing laws. Her Waterford namesake keeps one of the city's few open fires.</p>
+      <p class="lore">Named for a legend of Cork, not Waterford. Katty Barry (1909–1982) ran an unlicensed late-night eating house off Cork's Coal Quay, famous for crubeens, singing and a long feud with the licensing laws. Her Waterford namesake has an open fire going most nights.</p>
       <p class="quest"><b>Side quest · Bardic Inspiration</b>Anyone may start a song. Everyone who joins in gains Inspiration: advantage on one roll tonight.</p>
       <details><summary>Lore check: <span>Katty's eating house was famous for which delicacy?</span></summary><p class="answer"><b>Crubeens</b>, or pigs' trotters. In Cork.</p></details>
       <p class="ach">★ Achievement unlocked: Coal Quay Crooner</p>
@@ -396,7 +396,7 @@
       <div class="top"><div class="num">IV</div><div><h3>Tully's</h3><span class="where">37 O'Connell Street</span></div></div>
       <p class="lore">An independent craft beer bar with rotating taps and regular live music. It turned ten under its current owners in 2025, and it sits across the street from Thomas Maher's: the shortest journey of the campaign.</p>
       <p class="quest"><b>Side quest · Ship it</b>Order something you've never tried. Describe it to the table as a commit message.</p>
-      <details><summary>Lore check: <span>Which pub is directly across the street?</span></summary><p class="answer"><b>Thomas Maher's</b>, your next stop. Thirty seconds of overland travel.</p></details>
+      <details><summary>Lore check: <span>What was Tully's called before 2015?</span></summary><p class="answer"><b>D. McLoughlin's.</b> It reopened as Tully's at Christmas 2015.</p></details>
       <p class="ach">★ Achievement unlocked: Craft Cleric</p>
       <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
     </article>
@@ -567,7 +567,7 @@ window.BONUS_TAVERNS = [
 "area": "The Quay & Viking Triangle",
 "name": "An Uisce Beatha",
 "where": "8 Merchants Quay",
-"lore": "The name is Irish for \"water of life\", which is where the word whiskey comes from. Traditional to the bone, with live music most nights, plenty of whiskey, a stove and a pool room at the back.",
+"lore": "The name is Irish for \"water of life\", which is where the word whiskey comes from. It calls itself \"traditional to the bone\": live music most nights, a stove, and a pool room at the back.",
 "questName": "Potion shop",
 "quest": "Everyone names their drink's effect in dice: \"2d4 + 2 courage\".",
 "ach": "Water of Life"
@@ -578,7 +578,7 @@ window.BONUS_TAVERNS = [
 "name": "Lawlor's on the Quay",
 "where": "15 Merchants Quay",
 "note": "Not confirmed open in 2026: check before you walk.",
-"lore": "Praised for its Guinness, live music and friendly staff. The same address was once the Metalman Bar, billed in 2018 as Waterford's first craft-beer-only bar. It closed in 2019.",
+"lore": "The address was once the Metalman Bar, billed in 2018 as Waterford's first craft-beer-only bar. It closed in 2019, and Lawlor's pours there now.",
 "questName": "Ghost of the Metalman",
 "quest": "Ten seconds of air guitar for the bar that stood here before.",
 "ach": "Ghost of the Metalman"
@@ -588,7 +588,7 @@ window.BONUS_TAVERNS = [
 "area": "The Quay & Viking Triangle",
 "name": "O'Sullivan's Vintage Social",
 "where": "3–4 The Mall",
-"lore": "The building dates to 1750 and has been a gathering place since 1895. Inside are speakeasy-style \"Original Prohibition Bars\" and a dining room styled on New Orleans' French Quarter.",
+"lore": "The pub says the building dates to 1750 and has been a gathering place since 1895. Inside are speakeasy-style \"Original Prohibition Bars\" and a dining room styled on New Orleans' French Quarter.",
 "questName": "Password",
 "quest": "Agree a secret password. Whisper it when you order.",
 "ach": "Speakeasy Initiate"
@@ -620,8 +620,8 @@ window.BONUS_TAVERNS = [
 "name": "Adega Wine Bar",
 "where": "1 Cathedral Square",
 "lore": "A wine bar on Cathedral Square in the Viking Triangle, and the sister bar of Zanzibar on High Street.",
-"questName": "Linked dungeon",
-"quest": "Clear Zanzibar as well and you've completed the set.",
+"questName": "Sommelier check",
+"quest": "Describe your drink like a sommelier, then like an orc.",
 "ach": "Wine Cellar Delver"
 },
 {
@@ -660,8 +660,8 @@ window.BONUS_TAVERNS = [
 "name": "BroadStreet Bar & Grill",
 "where": "Arundel Square / Broad Street",
 "lore": "It opened in 2022 as Wetherspoon's An Geata Arundel, named after a lost gate in the city wall on Arundel Lane. Wetherspoon left on 23 June 2024 and local owners reopened it as BroadStreet five days later, keeping all the staff.",
-"questName": "The lost gate",
-"quest": "Everyone points to where they think the Arundel Gate stood. Closest guess wins Inspiration.",
+"questName": "Hold the gate",
+"quest": "The gate is lost. Everyone declares how they would guard it, weapon included.",
 "ach": "Gatefinder"
 },
 {
@@ -746,28 +746,6 @@ window.BONUS_TAVERNS = [
 "ach": "Artificer"
 },
 {
-"id": "b-heerys",
-"area": "John Street & beyond",
-"name": "Heery's Bar & Restaurant",
-"where": "10 John Street, Apple Market",
-"note": "Not confirmed open in 2026: check before you walk.",
-"lore": "Said to be named after P. Heery, whose 1920s grocery was a cornerstone of the Apple Market.",
-"questName": "Market day",
-"quest": "Barter: swap any one item with another adventurer.",
-"ach": "Apple Market Trader"
-},
-{
-"id": "b-shortts",
-"area": "John Street & beyond",
-"name": "Shortt's",
-"where": "11 John Street",
-"note": "Not confirmed open in 2026: check before you walk. Listed as a late bar from 10.30pm.",
-"lore": "Listed as a late bar, open from 10.30pm until 2am. Nothing else about it is documented, which is suspicious.",
-"questName": "Night watch",
-"quest": "Everyone says which watch their character would take tonight, and why.",
-"ach": "Night Owl"
-},
-{
 "id": "b-sinnotts",
 "area": "John Street & beyond",
 "name": "Sinnotts",
@@ -815,7 +793,7 @@ window.BONUS_TAVERNS = [
 "name": "Caulfield's Bar",
 "where": "22 Lower Yellow Road",
 "note": "Not confirmed open in 2026: check before you walk.",
-"lore": "The Munster Express: \"Chances are you will bump into one or two Deise heads in here.\" Reviewers mention live music and a cosy atmosphere.",
+"lore": "The Munster Express: \"Chances are you will bump into one or two Deise heads in here.\" Deise heads are Waterford GAA supporters.",
 "questName": "Deise lore",
 "quest": "Learn one piece of Waterford hurling history from a local, if one is willing.",
 "ach": "Deise Lorekeeper"
