@@ -288,6 +288,18 @@
   .credits { margin: 16px 0 0; font-family: var(--tt-mono); font-size: 11.5px; color: var(--tt-parchment-dim); }
   .reset { margin-left: auto; }
 
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .filter {
+    font-family: var(--tt-mono); font-size: 12px; padding: 6px 11px; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--border, rgba(127, 127, 127, .35)); background: transparent; color: var(--foreground, #efe3c8);
+  }
+  .filter[aria-pressed="true"] { background: var(--tt-holly); border-color: var(--tt-holly); color: #fff; }
+  .card.bonus .tag { color: #7fd1a6; border-color: rgba(127, 209, 166, .35); }
+  .card.bonus .num { color: #7fd1a6; }
+  .card[hidden] { display: none; }
+  .status-note { margin: 0 0 8px; font-family: var(--tt-mono); font-size: 11.5px; color: #ffb36b; }
+  .fallen { margin: 14px 0 0; font-family: var(--tt-mono); font-size: 12.5px; color: var(--muted-foreground, #a89a80); }
+
   @media (prefers-reduced-motion: reduce) {
     .hero::before, .hero::after, .d20.rolling { animation: none; }
     .bar span, .stamp { transition: none; }
@@ -488,6 +500,13 @@
   </div>
 </section>
 
+<section class="act" id="side">
+  <div class="act-head"><h2><small>Side dungeons</small>Every other tavern in Veðrafjörðr</h2><p>Off the route? Clear any of these for bonus XP.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by area"></div>
+  <div class="cards" id="bonusCards"></div>
+  <p class="fallen" id="fallen"></p>
+</section>
+
 <section class="finale" aria-labelledby="finale-h">
   <h2 id="finale-h">The Bardic Finale</h2>
   <p class="cue">To the tune you already know. Everybody in. Shout line five.</p>
@@ -511,8 +530,356 @@
 </section>
 
 <script>
+window.BONUS_TAVERNS = [
+{
+"id": "b-meagher",
+"area": "The Quay & Viking Triangle",
+"name": "Thomas Francis Meagher Bar",
+"where": "Granville Hotel, Meagher's Quay",
+"lore": "Thomas Francis Meagher, who first flew the Irish tricolour in 1848 and later became acting governor of Montana Territory, was born in this building. Charles Bianconi ran Ireland's first public transport service from here, and the bar's whiskey wall holds more than 50 Irish whiskeys.",
+"questName": "Claim the territory",
+"quest": "Plant a napkin flag on the table, claim it for Veðrafjörðr and elect a governor.",
+"ach": "Governor of Montana"
+},
+{
+"id": "b-timbertoes",
+"area": "The Quay & Viking Triangle",
+"name": "Timbertoes Bar",
+"where": "Treacy's Hotel, 1 Merchants Quay",
+"lore": "The bar of Treacy's Hotel, once the Bridge Hotel. Reviewers single out the fireplace and the nightly live music. It shares its name with Timbertoes, the old wooden bridge over the Suir.",
+"questName": "Tongue twister",
+"quest": "Say \"Timbertoes\" five times fast. Anyone who manages it gains Inspiration.",
+"ach": "Toes of Timber"
+},
+{
+"id": "b-drydock",
+"area": "The Quay & Viking Triangle",
+"name": "Dry Dock Bar",
+"where": "Dooley's Hotel, 30 Merchants Quay",
+"note": "The hotel may now call it the Bistro Bar.",
+"lore": "Dooley's takes its name from the Dooley sisters, Mol and Kate. Rita Nolan bought it in 1947, when it was an eight-bedroom guesthouse, and her family still runs it. Live music at weekends.",
+"questName": "Repair the hull",
+"quest": "Everyone drinks a glass of water and names one upgrade they'd give their character.",
+"ach": "Hull Repaired"
+},
+{
+"id": "b-uisce",
+"area": "The Quay & Viking Triangle",
+"name": "An Uisce Beatha",
+"where": "8 Merchants Quay",
+"lore": "The name is Irish for \"water of life\", which is where the word whiskey comes from. Traditional to the bone, with live music most nights, plenty of whiskey, a stove and a pool room at the back.",
+"questName": "Potion shop",
+"quest": "Everyone names their drink's effect in dice: \"2d4 + 2 courage\".",
+"ach": "Water of Life"
+},
+{
+"id": "b-lawlors",
+"area": "The Quay & Viking Triangle",
+"name": "Lawlor's on the Quay",
+"where": "15 Merchants Quay",
+"note": "Not confirmed open in 2026: check before you walk.",
+"lore": "Praised for its Guinness, live music and friendly staff. The same address was once the Metalman Bar, billed in 2018 as Waterford's first craft-beer-only bar. It closed in 2019.",
+"questName": "Ghost of the Metalman",
+"quest": "Ten seconds of air guitar for the bar that stood here before.",
+"ach": "Ghost of the Metalman"
+},
+{
+"id": "b-osullivans",
+"area": "The Quay & Viking Triangle",
+"name": "O'Sullivan's Vintage Social",
+"where": "3–4 The Mall",
+"lore": "The building dates to 1750 and has been a gathering place since 1895. Inside are speakeasy-style \"Original Prohibition Bars\" and a dining room styled on New Orleans' French Quarter.",
+"questName": "Password",
+"quest": "Agree a secret password. Whisper it when you order.",
+"ach": "Speakeasy Initiate"
+},
+{
+"id": "b-union",
+"area": "The Quay & Viking Triangle",
+"name": "UNioN Wine Bar & Kitchen",
+"where": "11 The Mall",
+"note": "Older listings give Wednesday to Saturday hours: check first.",
+"lore": "It shares a 1700s building with the closed Munster Bar, a tavern since 1853. The council bought the building in 2026, and upper-floor doors are understood to connect it to City Hall next door.",
+"questName": "Secret passage",
+"quest": "Everyone guesses where the door to City Hall is. Do not open any doors.",
+"ach": "Keyholder of City Hall"
+},
+{
+"id": "b-ittybittys",
+"area": "The Quay & Viking Triangle",
+"name": "itty bittys",
+"where": "Bank Lane, opposite the Theatre Royal",
+"lore": "A small cocktail bar with a roof terrace billed as arguably the sunniest spot in the city. Less useful in December.",
+"questName": "Halfling tavern",
+"quest": "Speak as a halfling until the drinks land. Second breakfast talk is mandatory.",
+"ach": "Honorary Halfling"
+},
+{
+"id": "b-adega",
+"area": "The Quay & Viking Triangle",
+"name": "Adega Wine Bar",
+"where": "1 Cathedral Square",
+"lore": "A wine bar on Cathedral Square in the Viking Triangle, and the sister bar of Zanzibar on High Street.",
+"questName": "Linked dungeon",
+"quest": "Clear Zanzibar as well and you've completed the set.",
+"ach": "Wine Cellar Delver"
+},
+{
+"id": "b-zanzibar",
+"area": "The Quay & Viking Triangle",
+"name": "Zanzibar",
+"where": "18 High Street",
+"lore": "A self-described \"quasi speakeasy-style\" wine and cocktail bar, often with live music and storytelling. Sister bar of Adega.",
+"questName": "Storytime",
+"quest": "The party's best DM narrates the night so far in 60 seconds, in character.",
+"ach": "Teller of Tales"
+},
+{
+"id": "b-pier37",
+"area": "The Quay & Viking Triangle",
+"name": "Pier 37",
+"where": "Tower Hotel, 37 The Mall",
+"lore": "The Tower Hotel's bar and grill, directly facing Reginald's Tower and looking over the marina.",
+"questName": "Watchtower",
+"quest": "One adventurer keeps watch at the window and reports any Vikings sighted.",
+"ach": "Tower Watch"
+},
+{
+"id": "b-walsh",
+"area": "City centre",
+"name": "J. & K. Walsh Victorian Spirit Grocer",
+"where": "11 Great George's Street",
+"lore": "Trading since 1899 as a Victorian spirit grocer, part grocery, part off-licence, part pub, with the original signage, fittings and ceiling. The 1960s beer taps still pour, Guinness comes in tankards, and the snug has its own serving hatch.",
+"questName": "The secret hatch",
+"quest": "Order one round through the snug's hatch.",
+"ach": "Through the Hatch"
+},
+{
+"id": "b-broadstreet",
+"area": "City centre",
+"name": "BroadStreet Bar & Grill",
+"where": "Arundel Square / Broad Street",
+"lore": "It opened in 2022 as Wetherspoon's An Geata Arundel, named after a lost gate in the city wall on Arundel Lane. Wetherspoon left on 23 June 2024 and local owners reopened it as BroadStreet five days later, keeping all the staff.",
+"questName": "The lost gate",
+"quest": "Everyone points to where they think the Arundel Gate stood. Closest guess wins Inspiration.",
+"ach": "Gatefinder"
+},
+{
+"id": "b-met",
+"area": "City centre",
+"name": "The Met Bar",
+"where": "Fitzwilton Hotel, Bridge Street",
+"lore": "It bills itself as \"Little Paris by Day & New York by Night\": a café-bar by day, mood lighting after dark, leather booths and cocktails.",
+"questName": "Shapeshifter",
+"quest": "Everyone declares their character's night form.",
+"ach": "Night Form"
+},
+{
+"id": "b-gingerman",
+"area": "City centre",
+"name": "The Gingerman",
+"where": "6 Arundel Lane",
+"lore": "An old-fashioned tavern on a pedestrian lane off Broad Street: low ceilings, a Victorian interior and open fires behind an old shopfront, known for ales, pies, hot pots and Irish stew.",
+"questName": "Gingerbread golem",
+"quest": "Everyone adds one line to a gingerbread monster's stat block.",
+"ach": "Gingerbread Golem Slayer"
+},
+{
+"id": "b-threeshippes",
+"area": "John Street & beyond",
+"name": "The Three Shippes & The Brig Bar",
+"where": "18 William Street, Newtown",
+"lore": "Billed as Waterford's rugby pub, with a big match-day atmosphere and a Sunday carvery. Inside is the Brig Bar: dark wood, ornate glass panels and a mezzanine.",
+"questName": "Name the fleet",
+"quest": "Name the party's three ships and elect an admiral.",
+"ach": "Admiral of the Three Shippes"
+},
+{
+"id": "b-philgrimes",
+"area": "John Street & beyond",
+"name": "Phil Grimes",
+"where": "60 Johnstown",
+"lore": "Over a century old, and one of very few pubs in Ireland still serving cask-conditioned ale. Snugs, bookshelves, a pool table and open fires lit from October to March.",
+"questName": "Quest-giver's lair",
+"quest": "Everyone invents the rumour they overheard by the fire.",
+"ach": "Rumour Monger"
+},
+{
+"id": "b-davymacs",
+"area": "John Street & beyond",
+"name": "Davy Mac's",
+"where": "7 John's Avenue, Apple Market",
+"lore": "Billed as the South East's first dedicated gin bar, with more than 110 gins. It was built in 2015 to look old and calls itself \"Waterford's Newest Oldest Bar\".",
+"questName": "Investigation check",
+"quest": "Spot three clues that this \"old\" bar was built in 2015.",
+"ach": "Saw Through the Illusion"
+},
+{
+"id": "b-kazbar",
+"area": "John Street & beyond",
+"name": "Kazbar",
+"where": "57 John Street",
+"lore": "Run by the Dunphy siblings since 2004: three floors, a heated rooftop garden, live music seven nights a week and usually open until 2am. It went up for sale with Davy Mac's in January 2026.",
+"questName": "Three-level dungeon",
+"quest": "Set foot on every floor before you leave.",
+"ach": "Three Floors Deep"
+},
+{
+"id": "b-woodman",
+"area": "John Street & beyond",
+"name": "The Woodman",
+"where": "43 John Street",
+"lore": "It shares its premises with the Factory nightclub, and it's known for karaoke nights and darts.",
+"questName": "Bard battle",
+"quest": "Karaoke on? The party's bard takes the mic. If not, it's darts, best of three.",
+"ach": "Bard of the Woodman"
+},
+{
+"id": "b-gradys",
+"area": "John Street & beyond",
+"name": "Grady's Yard",
+"where": "John Street, John's Bridge end",
+"note": "Listed hours are Wednesday to Sunday.",
+"lore": "The bar and kitchen are built from shipping containers, with vintage fixtures, brewing diagrams and steampunk imagery on the walls, plus a big craft beer range.",
+"questName": "Artificer's workshop",
+"quest": "Everyone pitches one cursed brass gadget.",
+"ach": "Artificer"
+},
+{
+"id": "b-heerys",
+"area": "John Street & beyond",
+"name": "Heery's Bar & Restaurant",
+"where": "10 John Street, Apple Market",
+"note": "Not confirmed open in 2026: check before you walk.",
+"lore": "Said to be named after P. Heery, whose 1920s grocery was a cornerstone of the Apple Market.",
+"questName": "Market day",
+"quest": "Barter: swap any one item with another adventurer.",
+"ach": "Apple Market Trader"
+},
+{
+"id": "b-shortts",
+"area": "John Street & beyond",
+"name": "Shortt's",
+"where": "11 John Street",
+"note": "Not confirmed open in 2026: check before you walk. Listed as a late bar from 10.30pm.",
+"lore": "Listed as a late bar, open from 10.30pm until 2am. Nothing else about it is documented, which is suspicious.",
+"questName": "Night watch",
+"quest": "Everyone says which watch their character would take tonight, and why.",
+"ach": "Night Owl"
+},
+{
+"id": "b-sinnotts",
+"area": "John Street & beyond",
+"name": "Sinnotts",
+"where": "Manor Street / John Street corner",
+"note": "May have closed: the site was cleared for student housing. Check before you walk.",
+"lore": "It stands where Muldoons music bar and Sinnotts Discs & Tapes once were. The record shop served Waterford for more than thirty years.",
+"questName": "Crate digger",
+"quest": "Name the album you'd have bought at Sinnotts Discs & Tapes in 1989.",
+"ach": "Crate Digger"
+},
+{
+"id": "b-nickys",
+"area": "Ballybricken & Yellow Road",
+"name": "Nicky's Bar",
+"where": "31 Mayor's Walk",
+"lore": "A family sports pub that claims some of the best Guinness in the south east. The Munster Express: \"Quaint but not overly so, full of locals going about their business, which in this place is having a pint.\"",
+"questName": "Insight check",
+"quest": "Is it really the best Guinness in the south east? Everyone scores it out of 20.",
+"ach": "Guinness Sage"
+},
+{
+"id": "b-mordant",
+"area": "Ballybricken & Yellow Road",
+"name": "Mordant Bar",
+"where": "59 Mayor's Walk",
+"note": "Not confirmed open in 2026: check before you walk.",
+"lore": "Very small, with cheap pints and loyal regulars; one reviewer nicknamed it \"the Can Shop\". The Munster Express review in full: \"What you get is what you see, enjoy.\"",
+"questName": "Thieves' guild",
+"quest": "Agree a code name for this pub. Nobody says its real name again tonight.",
+"ach": "Guild Safehouse"
+},
+{
+"id": "b-tavern",
+"area": "Ballybricken & Yellow Road",
+"name": "The Tavern",
+"where": "5 Lower Yellow Road",
+"lore": "It is literally called The Tavern. The Munster Express: \"As the name would suggest, has been around for a while.\" Reviewers mention a fireplace, old-style chairs and a very friendly owner.",
+"questName": "You all meet in a tavern",
+"quest": "Everyone introduces their character as if it's session one.",
+"ach": "You Meet in a Tavern"
+},
+{
+"id": "b-caulfields",
+"area": "Ballybricken & Yellow Road",
+"name": "Caulfield's Bar",
+"where": "22 Lower Yellow Road",
+"note": "Not confirmed open in 2026: check before you walk.",
+"lore": "The Munster Express: \"Chances are you will bump into one or two Deise heads in here.\" Reviewers mention live music and a cosy atmosphere.",
+"questName": "Deise lore",
+"quest": "Learn one piece of Waterford hurling history from a local, if one is willing.",
+"ach": "Deise Lorekeeper"
+},
+{
+"id": "b-lantern",
+"area": "Ballybricken & Yellow Road",
+"name": "The Lantern",
+"where": "18 Upper Yellow Road",
+"note": "Not confirmed open in 2026: check before you walk. It may have been renamed.",
+"lore": "The Munster Express calls it long established and \"as comfortable and warm as that old cardigan with the holes in it\".",
+"questName": "Light bearer",
+"quest": "Whoever has the brightest phone torch leads the party in.",
+"ach": "Lantern Bearer"
+},
+{
+"id": "b-norris",
+"area": "Ballybricken & Yellow Road",
+"name": "Norris's Bar",
+"where": "73 Barrack Street, Norris's Corner",
+"lore": "Waterford FC's partner pub: a 2024 deal included a new PA system at the RSC and sponsoring the club's podcast. Two pool tables downstairs, two snooker tables upstairs.",
+"questName": "Trial by combat",
+"quest": "Settle the party's biggest argument of the night with one frame of pool.",
+"ach": "Frame Winner"
+}
+];
+window.FALLEN_TAVERNS = ["The Exchange, Ballybricken", "Jordan's (shut tonight)", "Munster Bar", "Doolan's", "Metalman Bar (now Lawlor's)", "Sal's, Merchants Quay", "Murphy's Bar, the Quay", "The Thirsty Scholar (its address is now Jarrz)", "Wander Inn, Johnstown", "Royal Bar, Lombard St", "King's Bar, Lombard St", "Muldoons", "The Grattan Bar (sold at auction, Nov 2026)", "Egan's, Barronstrand St", "Temple Bar, Michael St", "Kervick's / Bull & Green, Ballybricken", "Ned Kell's (same address as The Exchange)", "The Bailey / Old Bull Post", "Doyle's, Barrack St", "Kitty Kiernan's, Barrack St", "Ryan's, Barrack St", "The Village Bar and Flynn's, Ferrybank"];
+</script>
+<script>
 (function () {
   var KEY = 'twelve-taverns-yuletide';
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  var BONUS = window.BONUS_TAVERNS || [];
+  var bonusWrap = document.getElementById('bonusCards');
+  BONUS.forEach(function (b) {
+    var a = document.createElement('article');
+    a.className = 'card bonus';
+    a.dataset.id = b.id; a.dataset.ach = b.ach; a.dataset.area = b.area;
+    a.innerHTML = '<span class="tag">Side dungeon</span><span class="stamp">CLEARED</span>' +
+      '<div class="top"><div class="num">✦</div><div><h3>' + esc(b.name) + '</h3><span class="where">' + esc(b.where) + '</span></div></div>' +
+      (b.note ? '<p class="status-note">' + esc(b.note) + '</p>' : '') +
+      '<p class="lore">' + esc(b.lore) + '</p>' +
+      '<p class="quest"><b>Side quest · ' + esc(b.questName) + '</b>' + esc(b.quest) + '</p>' +
+      (b.quiz ? '<details><summary>Lore check: <span>' + esc(b.quiz[0]) + '</span></summary><p class="answer">' + esc(b.quiz[1]) + '</p></details>' : '') +
+      '<p class="ach">★ Achievement unlocked: ' + esc(b.ach) + '</p>' +
+      '<div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div>' +
+      '<div class="encounter" aria-live="polite" hidden></div>';
+    bonusWrap.appendChild(a);
+  });
+  var areas = ['All'];
+  BONUS.forEach(function (b) { if (areas.indexOf(b.area) < 0) areas.push(b.area); });
+  var filters = document.getElementById('filters');
+  areas.forEach(function (name, i) {
+    var f = document.createElement('button');
+    f.type = 'button'; f.className = 'filter'; f.textContent = name;
+    f.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    f.addEventListener('click', function () {
+      Array.prototype.forEach.call(filters.children, function (c) { c.setAttribute('aria-pressed', c === f ? 'true' : 'false'); });
+      Array.prototype.forEach.call(bonusWrap.children, function (c) { c.hidden = name !== 'All' && c.dataset.area !== name; });
+    });
+    filters.appendChild(f);
+  });
+  var FALLEN = window.FALLEN_TAVERNS || [];
+  if (FALLEN.length) document.getElementById('fallen').textContent = 'Fallen taverns (closed, don\'t walk there): ' + FALLEN.join(' · ');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var cleared = load();
 
@@ -621,17 +988,19 @@
       c.querySelector('.btn.clear').textContent = on ? 'Undo' : 'Clear tavern';
     });
     var n = cleared.size;
+    var main = Array.from(cleared).filter(function (id) { return /^\d+$/.test(id); }).length;
+    var extra = n - main;
     document.getElementById('xp').textContent = n * 100;
     document.getElementById('lvl').textContent = n;
-    document.getElementById('fill').style.width = (n / 12 * 100) + '%';
-    document.getElementById('bar').setAttribute('aria-valuenow', n);
+    document.getElementById('fill').style.width = (Math.min(main, 12) / 12 * 100) + '%';
+    document.getElementById('bar').setAttribute('aria-valuenow', Math.min(main, 12));
     var hero = document.getElementById('hero');
-    hero.classList.toggle('victory', n === 12);
+    hero.classList.toggle('victory', main === 12);
     var latest = document.getElementById('latest');
-    if (n === 12) latest.innerHTML = 'Campaign complete: <b>Legend of Veðrafjörðr</b>. Get a taxi, hero.';
+    if (main === 12) latest.innerHTML = 'Campaign complete: <b>Legend of Veðrafjörðr</b>. Get a taxi, hero.';
     else if (justCleared) latest.innerHTML = 'Achievement unlocked: <b>' + justCleared + '</b>';
     else if (n === 0) latest.textContent = 'No taverns cleared yet. The night is young.';
-    else latest.textContent = n + ' of 12 taverns cleared.';
+    else latest.textContent = main + ' of 12 taverns cleared' + (extra ? ', plus ' + extra + ' side dungeon' + (extra > 1 ? 's' : '') : '') + '.';
   }
 
   cards.forEach(function (c) {
