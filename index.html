@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twelve Täverns of Yuletide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tt-ink: #17110e;
+    --tt-ink-2: #211814;
+    --tt-parchment: #efe3c8;
+    --tt-parchment-dim: #c9b994;
+    --tt-gold: #d9ae4a;
+    --tt-gold-dim: rgba(217, 174, 74, .28);
+    --tt-holly: #c4303a;
+    --tt-holly-dim: rgba(196, 48, 58, .16);
+    --tt-pine: #2f7a55;
+    --tt-pine-dim: rgba(47, 122, 85, .18);
+    --tt-blackletter: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+    --tt-display: "Pirata One", "UnifrakturMaguntia", Georgia, serif;
+    --tt-serif: "EB Garamond", Garamond, Georgia, serif;
+    --tt-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--background, #0f0b09);
+    color: var(--foreground, #efe3c8);
+    font-family: var(--tt-serif);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 22px 22px;
+    border-radius: var(--radius, 14px);
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(196, 48, 58, .35), transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(47, 122, 85, .35), transparent 60%),
+      linear-gradient(160deg, #1d1013, #0c0f0d 70%);
+    border: 1px solid var(--tt-gold-dim);
+    color: var(--tt-parchment);
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute; inset: -200px 0 0 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90px 120px, #fff, transparent),
+      radial-gradient(2px 2px at 160px 60px, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 230px 170px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 300px 90px, rgba(255,255,255,.7), transparent);
+    background-size: 320px 200px;
+    opacity: .55;
+    animation: snow 14s linear infinite;
+  }
+  .hero::after { background-size: 260px 240px; opacity: .3; animation-duration: 22s; }
+  @keyframes snow { to { transform: translateY(200px); } }
+  .hero.victory { border-color: var(--tt-gold); box-shadow: 0 0 0 2px var(--tt-gold-dim), 0 0 40px rgba(217, 174, 74, .35); }
+  .kicker {
+    position: relative;
+    margin: 0 0 6px;
+    font-family: var(--tt-mono);
+    font-size: 11.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--tt-gold);
+  }
+  h1 {
+    position: relative;
+    margin: 0;
+    font-family: var(--tt-blackletter);
+    font-weight: 400;
+    font-size: clamp(38px, 8vw, 66px);
+    line-height: 1.02;
+    color: var(--tt-parchment);
+    text-shadow: 0 2px 0 #000, 0 0 18px rgba(196, 48, 58, .65);
+  }
+  h1 .of { font-size: .55em; color: var(--tt-gold); }
+  .tagline { position: relative; margin: 12px 0 18px; max-width: 46em; color: var(--tt-parchment-dim); font-size: 18px; }
+  .tagline em { color: var(--tt-parchment); }
+
+  .party { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 16px; }
+  .party-label { font-family: var(--tt-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--tt-gold); margin-right: 4px; }
+  .chip {
+    padding: 2px 11px; border-radius: 99px;
+    font-family: var(--tt-display); font-size: 18px;
+    background: rgba(0, 0, 0, .38); border: 1px solid var(--tt-gold-dim); color: var(--tt-parchment);
+  }
+  .chip small { font-family: var(--tt-serif); font-style: italic; font-size: 13px; color: var(--tt-parchment-dim); }
+  .encounter .who { color: var(--tt-gold); }
+  .hud {
+    position: relative;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px;
+    padding: 14px 16px;
+    border-radius: calc(var(--radius, 14px) - 4px);
+    background: rgba(0, 0, 0, .45);
+    border: 1px solid rgba(255, 255, 255, .08);
+    font-family: var(--tt-mono);
+    font-size: 13px;
+  }
+  .xp { flex: 1 1 260px; min-width: 0; }
+  .xp-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .xp-row b { color: var(--tt-gold); }
+  .bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .bar span {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--tt-holly), var(--tt-gold));
+    transition: width .5s cubic-bezier(.2, .9, .3, 1.2);
+  }
+  .latest { margin-top: 6px; color: var(--tt-parchment-dim); min-height: 1.4em; }
+  .latest b { color: var(--tt-gold); font-weight: 700; }
+
+  /* ---------- dice ---------- */
+  .dice { display: flex; align-items: center; gap: 12px; }
+  .d20 {
+    width: 58px; height: 64px; flex: none;
+    display: grid; place-items: center;
+    border: 0; cursor: pointer;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: linear-gradient(160deg, var(--tt-holly), #6d1219);
+    color: #fff;
+    font-family: var(--tt-mono); font-weight: 700; font-size: 20px;
+    transition: transform .15s;
+  }
+  .d20:hover { transform: rotate(-8deg) scale(1.06); }
+  .d20:focus-visible { outline: 2px solid var(--tt-gold); outline-offset: 3px; }
+  .d20.rolling { animation: wobble .45s ease-in-out; }
+  @keyframes wobble { 25% { transform: rotate(-25deg); } 50% { transform: rotate(18deg) scale(1.08); } 75% { transform: rotate(-8deg); } }
+  .roll-msg { max-width: 22em; color: var(--tt-parchment-dim); line-height: 1.35; }
+  .roll-msg b { color: var(--tt-parchment); }
+  .roll-msg.crit b { color: var(--tt-gold); }
+  .roll-msg.fumble b { color: #ff7b84; }
+
+  /* ---------- session zero ---------- */
+  .zero {
+    margin: 18px 0 6px;
+    padding: 16px 18px;
+    border-radius: var(--radius, 14px);
+    background: var(--tt-ink);
+    color: var(--tt-parchment);
+    border: 1px dashed var(--tt-gold-dim);
+  }
+  .zero h2 { margin: 0 0 8px; font-family: var(--tt-display); font-weight: 400; font-size: 26px; color: var(--tt-gold); }
+  .zero ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+  .zero li::marker { font-family: var(--tt-mono); color: var(--tt-holly); }
+
+  /* ---------- acts ---------- */
+  .act { margin-top: 30px; }
+  .act-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
+  .act-head h2 { margin: 0; font-family: var(--tt-display); font-weight: 400; font-size: 30px; line-height: 1.1; }
+  .act-head h2 small { color: var(--tt-holly); font-size: .7em; margin-right: 6px; }
+  .act-head p { margin: 0; font-family: var(--tt-mono); font-size: 12.5px; color: var(--muted-foreground, #a89a80); }
+  .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+
+  .card {
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 18px 18px 16px;
+    border-radius: var(--radius, 14px);
+    background: linear-gradient(180deg, var(--tt-ink-2), var(--tt-ink));
+    color: var(--tt-parchment);
+    border: 1px solid var(--tt-gold-dim);
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .card.boss { border-color: var(--tt-holly); box-shadow: inset 0 0 0 1px var(--tt-holly-dim), 0 0 24px rgba(196, 48, 58, .18); }
+  .card.done { border-color: var(--tt-gold); }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding-right: 96px; }
+  .num {
+    flex: none; min-width: 44px; text-align: center;
+    font-family: var(--tt-display); font-size: 36px; line-height: 1;
+    color: var(--tt-holly);
+    text-shadow: 0 1px 0 #000;
+  }
+  .card h3 { margin: 0; font-family: var(--tt-display); font-weight: 400; font-size: 27px; line-height: 1.05; letter-spacing: .01em; }
+  .where { display: block; margin-top: 3px; font-family: var(--tt-mono); font-size: 11.5px; letter-spacing: .04em; color: var(--tt-parchment-dim); }
+  .tag {
+    position: absolute; top: 16px; right: 16px;
+    font-family: var(--tt-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 3px 7px; border-radius: 6px;
+    color: var(--tt-gold); border: 1px solid var(--tt-gold-dim);
+  }
+  .boss .tag { color: #fff; background: var(--tt-holly); border-color: var(--tt-holly); }
+  .lore { margin: 4px 0 12px; }
+  .lore::first-letter { font-family: var(--tt-display); font-size: 2.1em; float: left; line-height: .9; margin: 4px 6px 0 0; color: var(--tt-gold); }
+  .quest {
+    margin: 0 0 10px; padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--tt-pine-dim);
+    border-left: 3px solid var(--tt-pine);
+    font-size: 16px;
+  }
+  .quest b { font-family: var(--tt-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #7fd1a6; display: block; margin-bottom: 2px; }
+  details { margin: 0 0 12px; font-size: 16px; }
+  summary {
+    cursor: pointer; list-style: none;
+    font-family: var(--tt-mono); font-size: 12px; letter-spacing: .06em;
+    color: var(--tt-gold);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸ "; }
+  details[open] summary::before { content: "▾ "; }
+  summary span { color: var(--tt-parchment); font-family: var(--tt-serif); font-size: 16px; letter-spacing: 0; }
+  .answer { margin: 6px 0 0; padding-left: 14px; border-left: 2px solid var(--tt-gold-dim); color: var(--tt-parchment-dim); }
+  .answer b { color: var(--tt-parchment); }
+
+  .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .btn {
+    font-family: var(--tt-mono); font-size: 12.5px; font-weight: 700;
+    padding: 8px 12px; border-radius: 9px; cursor: pointer;
+    border: 1px solid var(--tt-gold-dim);
+    background: transparent; color: var(--tt-parchment);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn:hover { background: rgba(217, 174, 74, .14); border-color: var(--tt-gold); }
+  .btn:focus-visible { outline: 2px solid var(--tt-gold); outline-offset: 2px; }
+  .btn.clear { background: var(--tt-holly); border-color: var(--tt-holly); color: #fff; }
+  .btn.clear:hover { background: #a3222b; }
+  .done .btn.clear { background: transparent; border-color: var(--tt-gold-dim); color: var(--tt-parchment-dim); }
+  .mini-roll { font-family: var(--tt-mono); font-size: 12.5px; color: var(--tt-parchment-dim); }
+  .mini-roll b { color: var(--tt-parchment); font-size: 15px; }
+  .mini-roll.crit b { color: var(--tt-gold); }
+  .mini-roll.fumble b { color: #ff7b84; }
+
+  .stamp {
+    position: absolute; top: 16px; right: 12px;
+    padding: 3px 9px;
+    font-family: var(--tt-mono); font-weight: 700; font-size: 13px; letter-spacing: .18em;
+    color: var(--tt-holly); border: 2px solid var(--tt-holly); border-radius: 6px;
+    transform: rotate(9deg) scale(1.6); opacity: 0;
+    transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), opacity .2s;
+    pointer-events: none;
+    background: rgba(23, 17, 14, .85);
+  }
+  .done .stamp { opacity: 1; transform: rotate(9deg) scale(1); }
+  .done .tag { opacity: 0; }
+  .encounter {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-top: 12px; padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--tt-holly-dim);
+    border-left: 3px solid var(--tt-holly);
+    font-size: 16px; line-height: 1.4;
+  }
+  .encounter[hidden] { display: none; }
+  .enc-n { flex: none; min-width: 1.6em; font-family: var(--tt-display); font-size: 34px; line-height: 1; color: var(--tt-holly); text-align: center; }
+  .encounter b { color: var(--tt-parchment); }
+  .encounter.crit { background: rgba(217, 174, 74, .16); border-left-color: var(--tt-gold); }
+  .encounter.crit .enc-n { color: var(--tt-gold); }
+  .encounter.fumble .enc-n { color: #ff7b84; }
+  .enc-table { margin: 12px 0 0; }
+  .enc-table ol { margin: 8px 0 0; padding-left: 2em; display: grid; gap: 3px; font-size: 15.5px; color: var(--tt-parchment-dim); }
+  .enc-table li b { color: var(--tt-parchment); }
+  .enc-table li::marker { font-family: var(--tt-mono); color: var(--tt-holly); }
+  .ach {
+    display: none;
+    margin: 0 0 10px; padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(217, 174, 74, .12);
+    font-family: var(--tt-mono); font-size: 12px; color: var(--tt-gold);
+  }
+  .done .ach { display: block; }
+
+  /* ---------- finale ---------- */
+  .finale {
+    margin-top: 34px; padding: 22px 20px;
+    border-radius: var(--radius, 14px);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(217, 174, 74, .18), transparent 60%),
+      var(--tt-ink);
+    color: var(--tt-parchment);
+    border: 1px solid var(--tt-gold-dim);
+  }
+  .finale h2 { margin: 0 0 4px; font-family: var(--tt-blackletter); font-weight: 400; font-size: clamp(28px, 5.5vw, 40px); color: var(--tt-gold); line-height: 1.1; }
+  .finale .cue { margin: 0 0 14px; font-style: italic; color: var(--tt-parchment-dim); }
+  .verse { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 19px; }
+  .verse li { display: grid; grid-template-columns: 3.2em 1fr; gap: 10px; align-items: baseline; }
+  .verse .n { font-family: var(--tt-display); color: var(--tt-holly); text-align: right; font-size: 1.15em; }
+  .verse small { font-family: var(--tt-mono); font-size: 11px; color: var(--tt-parchment-dim); margin-left: 6px; letter-spacing: .04em; }
+  .verse .shout { font-family: var(--tt-display); font-size: 1.5em; color: var(--tt-gold); letter-spacing: .04em; }
+  .verse .last { margin-top: 6px; }
+  .credits { margin: 16px 0 0; font-family: var(--tt-mono); font-size: 11.5px; color: var(--tt-parchment-dim); }
+  .reset { margin-left: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero::before, .hero::after, .d20.rolling { animation: none; }
+    .bar span, .stamp { transition: none; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .hero::before, .hero::after, .hud, .foot, .reset { display: none; }
+    .card, .finale, .zero, .hero { break-inside: avoid; }
+    details { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <p class="kicker">A Waterford one-shot · party of nine · levels 1–12</p>
+  <h1>The Twelve Täverns <span class="of">of</span> Yuletide</h1>
+  <p class="tagline">A campaign through <em>Ireland's oldest city</em>, founded by Vikings in 914. Twelve taverns, twelve pieces of lore, twelve optional side quests and one self-pour boss fight. Roll for initiative.</p>
+  <div class="party" aria-label="The party">
+    <span class="party-label">The party</span>
+    <span class="chip">Glendurvaldr</span><span class="chip">Livdur</span><span class="chip">Bladur</span><span class="chip">Lief</span><span class="chip">Fjord <small>formerly Dyldur</small></span><span class="chip">Odin</span><span class="chip">Shieldur</span><span class="chip">Dadur</span><span class="chip">Leedur</span>
+  </div>
+  <div class="hud">
+    <div class="xp">
+      <div class="xp-row"><span>Party XP <b id="xp">0</b> / 1200</span><span>Level <b id="lvl">0</b></span></div>
+      <div class="bar" role="progressbar" aria-label="Taverns cleared" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="bar"><span id="fill"></span></div>
+      <div class="latest" id="latest" aria-live="polite">No taverns cleared yet. The night is young.</div>
+    </div>
+    <div class="dice">
+      <button class="d20" id="bigDie" type="button" aria-label="Roll a d20">20</button>
+      <div class="roll-msg" id="rollMsg" aria-live="polite">Tap the die to roll a <b>d20</b>.</div>
+    </div>
+  </div>
+</header>
+
+<section class="zero" aria-labelledby="zero-h">
+  <h2 id="zero-h">Session zero: house rules</h2>
+  <ol>
+    <li>Water between taverns is a Constitution save. You always pass it.</li>
+    <li>Every side quest is optional. Anyone can pass, no reason needed.</li>
+    <li>Dice are for glory, never for drinks.</li>
+    <li>The party moves at the speed of the slowest coat.</li>
+    <li>A taxi up Ballybricken hill counts as casting <i>Teleport</i>.</li>
+    <li>On arrival at each tavern, anyone taps <b>Roll encounter</b>. The d20 picks the twist and the fates pick who it lands on.</li>
+  </ol>
+  <details class="enc-table"><summary>The encounter table <span>(d20)</span></summary><ol id="encList"></ol></details>
+</section>
+
+<!-- ACT I -->
+<section class="act">
+  <div class="act-head"><h2><small>Act I</small>The Viking Triangle</h2><p>The Mall · Mall Lane · the Quay</p></div>
+  <div class="cards">
+
+    <article class="card" data-id="1" data-ach="Coal Quay Crooner">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">I</div><div><h3>Katty Barry's</h3><span class="where">Mall Lane</span></div></div>
+      <p class="lore">Named for a legend of Cork, not Waterford. Katty Barry (1909–1982) ran an unlicensed late-night eating house off Cork's Coal Quay, famous for crubeens, singing and a long feud with the licensing laws. Her Waterford namesake keeps one of the city's few open fires.</p>
+      <p class="quest"><b>Side quest · Bardic Inspiration</b>Anyone may start a song. Everyone who joins in gains Inspiration: advantage on one roll tonight.</p>
+      <details><summary>Lore check: <span>Katty's eating house was famous for which delicacy?</span></summary><p class="answer"><b>Crubeens</b>, or pigs' trotters. In Cork.</p></details>
+      <p class="ach">★ Achievement unlocked: Coal Quay Crooner</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="card" data-id="2" data-ach="Sallyport Sentinel">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">II</div><div><h3>The Reg</h3><span class="where">The Mall · beside Reginald's Tower</span></div></div>
+      <p class="lore">The bar is built around a stretch of the medieval city wall, 800 or 900 years old depending on who you ask, and you can sit inside its arched sallyports. The tower next door carries a Viking name: Røgnvaldr.</p>
+      <p class="quest"><b>Side quest · Name your Viking</b>Everyone takes a Norse name for the rest of the night. Røgnvaldr is taken.</p>
+      <details><summary>Lore check: <span>Reginald's Tower has been a mint, a prison and a royal castle. What's inside it now?</span></summary><p class="answer">Waterford's <b>Viking museum</b>.</p></details>
+      <p class="ach">★ Achievement unlocked: Sallyport Sentinel</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="card" data-id="3" data-ach="Urbs Intacta">
+      <span class="tag">New tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">III</div><div><h3>The City Arms</h3><span class="where">High Street · Jordan's was sealed shut</span></div></div>
+      <p class="lore">Named for the city's coat of arms, which carries the motto Henry VII granted Waterford for holding out against pretenders to his throne: <i>Urbs Intacta Manet Waterfordia</i>, "Waterford remains the untaken city". Perkin Warbeck besieged it for eleven days in 1495 and lost. Round the corner are the ruins of Blackfriars, a Dominican friary founded in 1226 that later became a courthouse and then a theatre.</p>
+      <p class="quest"><b>Side quest · Untaken</b>Everyone coins a personal Latin motto with their Norse name in it: <i>Glendurvaldr Intacta Manet</i>. Bad Latin is mandatory.</p>
+      <details><summary>Lore check: <span>Which pretender besieged Waterford for eleven days in 1495?</span></summary><p class="answer"><b>Perkin Warbeck.</b> He lost, and the city got its motto.</p></details>
+      <p class="ach">★ Achievement unlocked: Urbs Intacta</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ACT II -->
+<section class="act">
+  <div class="act-head"><h2><small>Act II</small>The Cultural Quarter</h2><p>O'Connell Street · Thomas Street</p></div>
+  <div class="cards">
+
+    <article class="card" data-id="4" data-ach="Craft Cleric">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">IV</div><div><h3>Tully's</h3><span class="where">37 O'Connell Street</span></div></div>
+      <p class="lore">An independent craft beer bar with rotating taps and regular live music. It turned ten under its current owners in 2025, and it sits across the street from Thomas Maher's: the shortest journey of the campaign.</p>
+      <p class="quest"><b>Side quest · Ship it</b>Order something you've never tried. Describe it to the table as a commit message.</p>
+      <details><summary>Lore check: <span>Which pub is directly across the street?</span></summary><p class="answer"><b>Thomas Maher's</b>, your next stop. Thirty seconds of overland travel.</p></details>
+      <p class="ach">★ Achievement unlocked: Craft Cleric</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="card" data-id="5" data-ach="Whiskey Mac Paladin">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">V</div><div><h3>Thomas Maher's</h3><span class="where">20 O'Connell Street · since 1886</span></div></div>
+      <p class="lore">Tom Maher pulled pints here for more than 70 years, from 1929. He was a teetotaller who sold no Guinness, shut at 10pm and refused to serve women. His rules went with him; the pub now calls itself the home of the Whiskey Mac.</p>
+      <p class="quest"><b>Side quest · Old Tom's Rules</b>Phones face down for one round. The first screen to light up buys the crisps.</p>
+      <details><summary>Lore check: <span>What's in a Whiskey Mac?</span></summary><p class="answer"><b>Whiskey and ginger wine.</b></p></details>
+      <p class="ach">★ Achievement unlocked: Whiskey Mac Paladin</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="card" data-id="6" data-ach="Keeper of the Ninth">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">VI</div><div><h3>Henry Downes</h3><span class="where">10 Thomas Street · "Downeses"</span></div></div>
+      <p class="lore">One of the few pubs in Ireland still blending and bottling its own whiskey, Downes No. 9. It began as an 18th-century spirit merchant (1759 by most accounts), and there's a squash court out the back.</p>
+      <p class="quest"><b>Side quest · Perception DC 15</b>Confirm the squash court exists. Do not play squash.</p>
+      <details><summary>Lore check: <span>What's the house whiskey called?</span></summary><p class="answer"><b>Downes No. 9.</b></p></details>
+      <p class="ach">★ Achievement unlocked: Keeper of the Ninth</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ACT III -->
+<section class="act">
+  <div class="act-head"><h2><small>Act III</small>The Hill of Ballybricken</h2><p>Uphill. Taxi = Teleport.</p></div>
+  <div class="cards">
+
+    <article class="card" data-id="7" data-ach="Blues Legend">
+      <span class="tag">New tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">VII</div><div><h3>Alfie's On The Hill</h3><span class="where">10 Ballybricken · The Exchange has fallen</span></div></div>
+      <p class="lore">This is Alfie Hale's pub, and Alfie is a Waterford football legend. He made his debut for the Blues at 17, was sold to Aston Villa in 1960 for £4,500, played for Ireland and came home in 1966. His father and uncles had played for Waterford in the 1930s. Outside on the green, the Bull Post marks where bulls were tied for baiting until around 1800.</p>
+      <p class="quest"><b>Side quest · Transfer window</b>Flip a beer mat off the table edge and catch it. Whoever lands it first gets signed by Villa.</p>
+      <details><summary>Lore check: <span>Which English club bought Alfie Hale from Waterford in 1960?</span></summary><p class="answer"><b>Aston Villa</b>, for £4,500.</p></details>
+      <p class="ach">★ Achievement unlocked: Blues Legend</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="card" data-id="8" data-ach="Monster Meeting Orator">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">VIII</div><div><h3>The Tap Room</h3><span class="where">56 Ballybricken</span></div></div>
+      <p class="lore">A family-run local for generations: dark wood, stained glass and a stove. One guide says it has never been a tourist bar. In 1843 Daniel O'Connell held one of his "monster meetings" on the green outside.</p>
+      <p class="quest"><b>Side quest · Monster meeting</b>Everyone gets 30 seconds on the soapbox for their hottest take: album of the year, tabs versus spaces, whether Gandalf solos the party.</p>
+      <details><summary>Lore check: <span>Who held a monster meeting on Ballybricken Green in 1843?</span></summary><p class="answer"><b>Daniel O'Connell</b>, the Liberator.</p></details>
+      <p class="ach">★ Achievement unlocked: Monster Meeting Orator</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ACT IV -->
+<section class="act">
+  <div class="act-head"><h2><small>Act IV</small>John Street &amp; the Apple Market</h2><p>Michael Street · John Street</p></div>
+  <div class="cards">
+
+    <article class="card" data-id="9" data-ach="Best in the South-East">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">IX</div><div><h3>The Hub</h3><span class="where">27 Michael Street</span></div></div>
+      <p class="lore">Voted best pub in the south-east at the 2019 Irish Hospitality Awards. Two floors and regular live music. The door is over-23s only, so the ID check is a real saving throw.</p>
+      <p class="quest"><b>Side quest · Request something heavy</b>If there's a band on, ask for something with distortion. If they play it, everyone gains a level of Rage.</p>
+      <details><summary>Lore check: <span>What's the minimum age on The Hub's door?</span></summary><p class="answer"><b>23.</b> Bring ID.</p></details>
+      <p class="ach">★ Achievement unlocked: Best in the South-East</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="card" data-id="10" data-ach="Delver of the Medieval Alley">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">X</div><div><h3>Geoff's</h3><span class="where">7–9 John Street</span></div></div>
+      <p class="lore">The Power family have run it since 1906–07, when it was a grocery as well as a pub; the etched "Groceries and Spirits" glass is still at the door. It spreads across an old bookshop, a printing works and a medieval alley, and it was the cover of Turtle Bunbury's book <i>The Irish Pub</i>.</p>
+      <p class="quest"><b>Side quest · Dungeon crawl</b>Find the medieval alley. Map it.</p>
+      <details><summary>Lore check: <span>When Geoff Power took over in 1977, which album reportedly went on the turntable first?</span></summary><p class="answer"><b>JJ Cale, <i>Naturally</i>.</b> Not metal. We forgive him.</p></details>
+      <p class="ach">★ Achievement unlocked: Delver of the Medieval Alley</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="card" data-id="11" data-ach="Merge Approved">
+      <span class="tag">Tavern</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">XI</div><div><h3>Revolution</h3><span class="where">19 John Street · since 2003</span></div></div>
+      <p class="lore">A craft beer and whiskey bar with more than 400 Irish whiskeys on what it calls Ireland's first digital whiskey tasting menu.</p>
+      <p class="quest"><b>Side quest · Code review</b>One adventurer proposes a whiskey for the table. It needs two approvals to merge.</p>
+      <details><summary>Lore check: <span>Roughly how many Irish whiskeys are on the menu?</span></summary><p class="answer"><b>Over 400.</b></p></details>
+      <p class="ach">★ Achievement unlocked: Merge Approved</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="card boss" data-id="12" data-ach="Root Access">
+      <span class="tag">Final boss</span><span class="stamp">CLEARED</span>
+      <div class="top"><div class="num">XII</div><div><h3>Jarrz</h3><span class="where">38–39 John Street · opens in the evening</span></div></div>
+      <p class="lore">Waterford's first self-pour bar, open since 2020. You pour your own pint from a wall of taps: the bar has given you root access.</p>
+      <p class="quest"><b>Boss fight · The perfect pour</b>Pour a pint with a proper head. A clean pour counts as a nat 20. A spill is not a production incident unless you make it one.</p>
+      <details><summary>Lore check: <span>Who's the bartender at Jarrz?</span></summary><p class="answer"><b>You are.</b></p></details>
+      <p class="ach">★ Achievement unlocked: Root Access</p>
+      <div class="foot"><button class="btn clear" type="button">Clear tavern</button><button class="btn roll" type="button">Roll encounter</button></div><div class="encounter" aria-live="polite" hidden></div>
+    </article>
+
+  </div>
+</section>
+
+<section class="finale" aria-labelledby="finale-h">
+  <h2 id="finale-h">The Bardic Finale</h2>
+  <p class="cue">To the tune you already know. Everybody in. Shout line five.</p>
+  <p style="margin:0 0 10px;font-size:19px">On the twelfth tavern of Yuletide, Waterford gave to me:</p>
+  <ol class="verse">
+    <li><span class="n">XII</span><span>Twelve taps self-pouring <small>Jarrz</small></span></li>
+    <li><span class="n">XI</span><span>Eleven whiskeys waiting <small>Revolution</small></span></li>
+    <li><span class="n">X</span><span>Ten groceries and spirits <small>Geoff's</small></span></li>
+    <li><span class="n">IX</span><span>Nine over-twenty-threes <small>The Hub</small></span></li>
+    <li><span class="n">VIII</span><span>Eight panes of stained glass <small>The Tap Room</small></span></li>
+    <li><span class="n">VII</span><span>Seven scouts from Villa <small>Alfie's</small></span></li>
+    <li><span class="n">VI</span><span>Six drams of Number Nine <small>Henry Downes</small></span></li>
+    <li><span class="n">V</span><span class="shout">FIVE WHISKEY MACS!</span></li>
+    <li><span class="n">IV</span><span>Four craft taps turning <small>Tully's</small></span></li>
+    <li><span class="n">III</span><span>Three cheers for the untaken <small>The City Arms</small></span></li>
+    <li><span class="n">II</span><span>Two sallyports <small>The Reg</small></span></li>
+    <li class="last"><span class="n">I</span><span>And a crubeen from Katty Barry! <small>Katty Barry's</small></span></li>
+  </ol>
+  <p class="credits">Lore drawn from the pubs' own sites, RTÉ Archives, TheJournal.ie, Turtle Bunbury, Waterford Civic Trust and local guides. Opening hours change, so check Jarrz and Henry Downes before you set off.</p>
+  <div class="foot" style="margin-top:14px"><button class="btn reset" id="reset" type="button">Reset campaign</button></div>
+</section>
+
+<script>
+(function () {
+  var KEY = 'twelve-taverns-yuletide';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var cleared = load();
+
+  var ENCOUNTERS = [
+    ["Cursed.", "Until the next tavern, the roller speaks of themselves only in the third person, by Norse name."],
+    ["Wrong raiders.", "Everyone talks like a pirate until the next round arrives."],
+    ["Mimic!", "The roller points at one object on the table. It is a Mimic. Whoever touches it first names it and gives it a backstory."],
+    ["Wild magic surge.", "Everyone moves one seat to the left."],
+    ["Silence.", "The roller mimes their next sentence. The table guesses it."],
+    ["Rumour.", "The roller invents a rumour about the next tavern. When you get there, the table votes on whether it came true."],
+    ["Identify.", "Everyone describes their drink as a magic item: name, rarity and effect."],
+    ["Charm Person.", "The roller pays the person on their right a sincere compliment."],
+    ["Polymorph.", "Each adventurer names the metal band the person on their left would be."],
+    ["Short rest.", "Nothing happens. Enjoy the tavern."],
+    ["Familiar.", "The roller picks a creature as the party's familiar. Before any decision here, someone must consult it out loud."],
+    ["Tier list.", "The roller names a category (crisps, metal subgenres, Final Fantasy games). The table builds a tier list in two minutes."],
+    ["Bard's riddle.", "The roller hums a riff. First to name the song gains Inspiration."],
+    ["Saga.", "Round the table, each adventurer adds one sentence to the saga of tonight, Norse style: \"Then {other} strode to the bar…\""],
+    ["Counterspell.", "The roller gains one Counterspell: play it any time tonight to cancel a side quest."],
+    ["Lore drop.", "The roller shares a fact nobody at the table knows. Anyone who already knew it may say so, smugly."],
+    ["Skald's toast.", "The roller gives this tavern's toast, in verse if they can."],
+    ["Prophecy.", "The roller makes one prophecy about tonight. Someone writes it down. Check it at Jarrz."],
+    ["Epithet.", "The roller adds an epithet to another adventurer's Norse name, such as \"the Unready\". It sticks for the night."],
+    ["Critical!", "The roller gains Inspiration and chooses, or invents, the side quest at the next tavern."]
+  ];
+  var PARTY = ['Glendurvaldr', 'Livdur', 'Bladur', 'Lief', 'Fjord', 'Odin', 'Shieldur', 'Dadur', 'Leedur'];
+  function anyone(except) {
+    var pool = PARTY.filter(function (p) { return p !== except; });
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function cast(text, who, other) {
+    return text
+      .replace(/\b[Tt]he roller\b/g, '<b class="who">' + who + '</b>')
+      .replace('{other}', other);
+  }
+  var encList = document.getElementById('encList');
+  ENCOUNTERS.forEach(function (e) {
+    var li = document.createElement('li');
+    li.innerHTML = '<b>' + e[0] + '</b> ' + e[1].replace('{other}', 'Røgnvaldr the Thirsty');
+    encList.appendChild(li);
+  });
+
+  function load() {
+    try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(cleared))); } catch (e) {}
+  }
+
+  function d20() {
+    if (window.crypto && crypto.getRandomValues) {
+      var buf = new Uint32Array(1), limit = 4294967296 - (4294967296 % 20);
+      do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+      return 1 + (buf[0] % 20);
+    }
+    return 1 + Math.floor(Math.random() * 20);
+  }
+  var CRITS = [
+    'Critical hit! The bar staff see you first.',
+    'Nat 20: your round lands with a perfect head.',
+    'Nat 20: you remember everyone\'s order without writing it down.',
+    'Nat 20: you find a free table. For the whole party.'
+  ];
+  var FUMBLES = [
+    'Nat 1: you start explaining your homelab.',
+    'Nat 1: your coat is in the last tavern. (It isn\'t. Check the chair.)',
+    'Nat 1: someone has raised a ticket against you.',
+    'Nat 1: you said "one more after this one" out loud.'
+  ];
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function describe(n) {
+    if (n === 20) return { cls: 'crit', text: pick(CRITS) };
+    if (n === 1) return { cls: 'fumble', text: pick(FUMBLES) };
+    if (n >= 15) return { cls: '', text: 'Heroic.' };
+    if (n >= 10) return { cls: '', text: 'Solid.' };
+    return { cls: '', text: 'Meh. The tavern endures.' };
+  }
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var big = document.getElementById('bigDie');
+  var msg = document.getElementById('rollMsg');
+  big.addEventListener('click', function () {
+    var n = d20(), d = describe(n);
+    big.classList.remove('rolling'); void big.offsetWidth;
+    if (!reduce) big.classList.add('rolling');
+    var ticks = reduce ? 0 : 6, i = 0;
+    var t = setInterval(function () {
+      if (i++ < ticks) { big.textContent = 1 + Math.floor(Math.random() * 20); return; }
+      clearInterval(t);
+      big.textContent = n;
+      msg.className = 'roll-msg ' + d.cls;
+      msg.innerHTML = '<b>' + n + '</b> · ' + d.text;
+    }, 60);
+  });
+
+  function render(justCleared) {
+    cards.forEach(function (c) {
+      var on = cleared.has(c.dataset.id);
+      c.classList.toggle('done', on);
+      c.querySelector('.btn.clear').textContent = on ? 'Undo' : 'Clear tavern';
+    });
+    var n = cleared.size;
+    document.getElementById('xp').textContent = n * 100;
+    document.getElementById('lvl').textContent = n;
+    document.getElementById('fill').style.width = (n / 12 * 100) + '%';
+    document.getElementById('bar').setAttribute('aria-valuenow', n);
+    var hero = document.getElementById('hero');
+    hero.classList.toggle('victory', n === 12);
+    var latest = document.getElementById('latest');
+    if (n === 12) latest.innerHTML = 'Campaign complete: <b>Legend of the Twelve Täverns</b>. Get a taxi, hero.';
+    else if (justCleared) latest.innerHTML = 'Achievement unlocked: <b>' + justCleared + '</b>';
+    else if (n === 0) latest.textContent = 'No taverns cleared yet. The night is young.';
+    else latest.textContent = n + ' of 12 taverns cleared.';
+  }
+
+  cards.forEach(function (c) {
+    c.querySelector('.btn.clear').addEventListener('click', function () {
+      var id = c.dataset.id, got = null;
+      if (cleared.has(id)) cleared.delete(id); else { cleared.add(id); got = c.dataset.ach; }
+      save(); render(got);
+    });
+    var out = c.querySelector('.encounter');
+    c.querySelector('.btn.roll').addEventListener('click', function () {
+      var n = d20(), e = ENCOUNTERS[n - 1];
+      out.hidden = false;
+      out.className = 'encounter' + (n === 20 ? ' crit' : n === 1 ? ' fumble' : '');
+      var who = anyone(), other = anyone(who);
+      out.innerHTML = '<span class="enc-n">' + n + '</span><div><b>' + e[0] + '</b> ' + cast(e[1], who, other) + '</div>';
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    var b = this;
+    if (b.dataset.armed) { cleared.clear(); save(); render(); b.textContent = 'Reset campaign'; delete b.dataset.armed; return; }
+    b.dataset.armed = '1'; b.textContent = 'Tap again to wipe progress';
+    setTimeout(function () { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'Reset campaign'; } }, 4000);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
