@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Twelve Täverns of Yuletide</title>
+<title>The Twelve Yuletide Pubs of Veðrafjörðr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -304,8 +304,8 @@
 
 <header class="hero" id="hero">
   <p class="kicker">A Waterford one-shot · party of nine · levels 1–12</p>
-  <h1>The Twelve Täverns <span class="of">of</span> Yuletide</h1>
-  <p class="tagline">A campaign through <em>Ireland's oldest city</em>, founded by Vikings in 914. Twelve taverns, twelve pieces of lore, twelve optional side quests and one self-pour boss fight. Roll for initiative.</p>
+  <h1>The Twelve Yuletide Pubs <span class="of">of</span> Veðrafjörðr</h1>
+  <p class="tagline">A campaign through <em>Veðrafjörðr</em>, the Vikings' name for Waterford (usually read as "ram fjord"), founded in 914 and Ireland's oldest city. Twelve taverns, twelve pieces of lore, twelve optional side quests and one self-pour boss fight. Roll for initiative.</p>
   <div class="party" aria-label="The party">
     <span class="party-label">The party</span>
     <span class="chip">Glendurvaldr <small>halberd</small></span><span class="chip">Livdur <small>daggers</small></span><span class="chip">Bladur <small>staff</small></span><span class="chip">Lief <small>claymore</small></span><span class="chip">Fjord <small>longbow</small></span><span class="chip">Odin <small>axe</small></span><span class="chip">Shieldur <small>morning star</small></span><span class="chip">Dadur <small>ballista</small></span><span class="chip">Leedur <small>twin axes</small></span>
@@ -491,7 +491,7 @@
 <section class="finale" aria-labelledby="finale-h">
   <h2 id="finale-h">The Bardic Finale</h2>
   <p class="cue">To the tune you already know. Everybody in. Shout line five.</p>
-  <p style="margin:0 0 10px;font-size:19px">On the twelfth tavern of Yuletide, Waterford gave to me:</p>
+  <p style="margin:0 0 10px;font-size:19px">On the twelfth tavern of Yuletide, Veðrafjörðr gave to me:</p>
   <ol class="verse">
     <li><span class="n">XII</span><span>Twelve taps self-pouring <small>Jarrz</small></span></li>
     <li><span class="n">XI</span><span>Eleven whiskeys waiting <small>Revolution</small></span></li>
@@ -628,7 +628,7 @@
     var hero = document.getElementById('hero');
     hero.classList.toggle('victory', n === 12);
     var latest = document.getElementById('latest');
-    if (n === 12) latest.innerHTML = 'Campaign complete: <b>Legend of the Twelve Täverns</b>. Get a taxi, hero.';
+    if (n === 12) latest.innerHTML = 'Campaign complete: <b>Legend of Veðrafjörðr</b>. Get a taxi, hero.';
     else if (justCleared) latest.innerHTML = 'Achievement unlocked: <b>' + justCleared + '</b>';
     else if (n === 0) latest.textContent = 'No taverns cleared yet. The night is young.';
     else latest.textContent = n + ' of 12 taverns cleared.';
